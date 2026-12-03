@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <title>Loopdeck — Video library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Loopdeck home"><span class="brand-mark">▶</span><span>loopdeck<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span>▦</span> Video library <span class="nav-count" id="sideCount">06</span></button>
+      <div class="side-bottom">
+        <div class="profile"><div class="avatar">JB</div><div><strong>Joel Brian</strong><small>Personal workspace</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> Video library</div><div class="top-actions"><span class="status-dot"></span><span>All changes saved</span><button class="icon-btn" aria-label="Notifications">♧</button></div></header>
+      <section class="intro">
+        <div><div class="eyebrow">YOUR PERSONAL VIDEO SPACE</div><h1>Video library<span>.</span></h1><p>Collect the clips worth keeping. Watch at your own pace.</p></div>
+        <div class="intro-stat"><strong id="totalStat">06</strong><span>VIDEOS IN LIBRARY</span></div>
+      </section>
+
+      <section class="add-panel">
+        <div class="add-copy"><div class="add-icon">＋</div><div><h2>Add videos</h2><p>Paste one or more video links, one per line.</p></div></div>
+        <form id="addForm">
+          <textarea id="videoLinks" rows="2" placeholder="Paste YouTube or direct .mp4 links here…" aria-label="Video links"></textarea>
+          <div class="form-bottom"><label class="select-label">ADD TO <select id="newCategory"><option value="Tutorials">Tutorials</option><option value="Talks">Talks</option><option value="Demos">Demos</option></select></label><button class="primary-btn" type="submit">Add to library <span>↗</span></button></div>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="library-head"><div><div class="eyebrow">COLLECTION</div><h2>Your videos <span id="visibleCount">06</span></h2></div><div class="filters"><label for="categoryFilter">FILTER</label><select id="categoryFilter"><option value="All">All videos</option><option value="Tutorials">Tutorials</option><option value="Talks">Talks</option><option value="Demos">Demos</option></select></div></section>
+      <section class="video-grid" id="videoGrid" aria-live="polite"></section>
+      <footer><span>LOOPDECK © 2026</span><span>Hover a video to preview at <b>2× speed</b></span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
